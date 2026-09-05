@@ -1,0 +1,425 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0345760581D30DCF96B2CC06 /* Recommendation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F5211E8ACE2B1AD1EA082C1 /* Recommendation.swift */; };
+		1F0AE0DD325444B08C8CCDD1 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42EABE4F3CB5198D1DDED8B3 /* ContentView.swift */; };
+		5ECB7D9A53BD85DBFA1DA69C /* StockCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB52B25ABBA7FD16E451252E /* StockCatalog.swift */; };
+		6B80840C58E5E78C562CBA35 /* CocktailDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8FA31A5DFBDFCED437D3568 /* CocktailDetailView.swift */; };
+		71D78BA65786E00A343E0B96 /* CocktailData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D90DA046E8AF5AA494023E4 /* CocktailData.swift */; };
+		7AE82B1C034F235ED53E482C /* RecommendationsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B81356FE54A1A13648C6FAE0 /* RecommendationsView.swift */; };
+		91443EDB80D5464816ABC619 /* MenuView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6094A085AC25CFD50FCB369C /* MenuView.swift */; };
+		9AE629DF43A477ABF41313CF /* ServingsScaler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F0C8DF4325DB54104BCD7D5 /* ServingsScaler.swift */; };
+		B000CCE08AB48392088FE849 /* CocktailRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D934D9FEB5ABCDB06E864B2 /* CocktailRow.swift */; };
+		BA04C4056629344B5555787B /* Cocktail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12E6D70F7CB75096073067D8 /* Cocktail.swift */; };
+		C665BD59C280AD5F03D6479D /* BarStockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22CE684C0D3C92155986B056 /* BarStockView.swift */; };
+		C733BF97275728B4E823BB6B /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44E2E2DB8C5CBBEE44333035 /* Theme.swift */; };
+		E40AE7C25FA9B09E87F506D1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 731DE4452E7DD6822329DE30 /* Assets.xcassets */; };
+		E5D824486104737FD7681B6E /* QueensdaleBarApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E06EA3C32B597EB5E1E1CB09 /* QueensdaleBarApp.swift */; };
+		4B0513D065AD76BF8813B8F3 /* ReorderStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 237B6628F036E299A720D7E3 /* ReorderStore.swift */; };
+		DC67B1BAE5BED8FAF63D5B78 /* ShoppingLinks.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9ADE6EA43B5D250F889508D /* ShoppingLinks.swift */; };
+		791C04059D086F0FEB26AD48 /* NewIngredientSuggestion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 445813807415AB15879CAC6B /* NewIngredientSuggestion.swift */; };
+		C79215C9A3DB2ECEB9CE8BE9 /* StockOrderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA4FA31980A049B34958C256 /* StockOrderView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		12E6D70F7CB75096073067D8 /* Cocktail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Cocktail.swift; sourceTree = "<group>"; };
+		22CE684C0D3C92155986B056 /* BarStockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarStockView.swift; sourceTree = "<group>"; };
+		33BCC4A77989AFDDC3C18A66 /* QueensdaleBar.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = QueensdaleBar.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		42EABE4F3CB5198D1DDED8B3 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		44E2E2DB8C5CBBEE44333035 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		4F5211E8ACE2B1AD1EA082C1 /* Recommendation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Recommendation.swift; sourceTree = "<group>"; };
+		5D90DA046E8AF5AA494023E4 /* CocktailData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CocktailData.swift; sourceTree = "<group>"; };
+		6094A085AC25CFD50FCB369C /* MenuView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuView.swift; sourceTree = "<group>"; };
+		6D934D9FEB5ABCDB06E864B2 /* CocktailRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CocktailRow.swift; sourceTree = "<group>"; };
+		6F0C8DF4325DB54104BCD7D5 /* ServingsScaler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServingsScaler.swift; sourceTree = "<group>"; };
+		731DE4452E7DD6822329DE30 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B81356FE54A1A13648C6FAE0 /* RecommendationsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecommendationsView.swift; sourceTree = "<group>"; };
+		B8FA31A5DFBDFCED437D3568 /* CocktailDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CocktailDetailView.swift; sourceTree = "<group>"; };
+		DB52B25ABBA7FD16E451252E /* StockCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StockCatalog.swift; sourceTree = "<group>"; };
+		E06EA3C32B597EB5E1E1CB09 /* QueensdaleBarApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueensdaleBarApp.swift; sourceTree = "<group>"; };
+		237B6628F036E299A720D7E3 /* ReorderStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReorderStore.swift; sourceTree = "<group>"; };
+		D9ADE6EA43B5D250F889508D /* ShoppingLinks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShoppingLinks.swift; sourceTree = "<group>"; };
+		445813807415AB15879CAC6B /* NewIngredientSuggestion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewIngredientSuggestion.swift; sourceTree = "<group>"; };
+		DA4FA31980A049B34958C256 /* StockOrderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StockOrderView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		2CAAB66A314631148671511D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1364BC8776D363C3B769DD7F /* QueensdaleBar */ = {
+			isa = PBXGroup;
+			children = (
+				E06EA3C32B597EB5E1E1CB09 /* QueensdaleBarApp.swift */,
+				42EABE4F3CB5198D1DDED8B3 /* ContentView.swift */,
+				44E2E2DB8C5CBBEE44333035 /* Theme.swift */,
+				9835CD3AB54B7F13C914CA59 /* Models */,
+				CB83EF06505FD9B047AD0714 /* Utilities */,
+				8CE6AA9774D0B3D3767F34B4 /* Views */,
+				731DE4452E7DD6822329DE30 /* Assets.xcassets */,
+			);
+			path = QueensdaleBar;
+			sourceTree = "<group>";
+		};
+		2A1439311251A91A78DCECDE = {
+			isa = PBXGroup;
+			children = (
+				1364BC8776D363C3B769DD7F /* QueensdaleBar */,
+				BD0A7323F3CDD3246561E5AE /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		8CE6AA9774D0B3D3767F34B4 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				6D934D9FEB5ABCDB06E864B2 /* CocktailRow.swift */,
+				6094A085AC25CFD50FCB369C /* MenuView.swift */,
+				B8FA31A5DFBDFCED437D3568 /* CocktailDetailView.swift */,
+				22CE684C0D3C92155986B056 /* BarStockView.swift */,
+				B81356FE54A1A13648C6FAE0 /* RecommendationsView.swift */,
+				DA4FA31980A049B34958C256 /* StockOrderView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		9835CD3AB54B7F13C914CA59 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				12E6D70F7CB75096073067D8 /* Cocktail.swift */,
+				5D90DA046E8AF5AA494023E4 /* CocktailData.swift */,
+				DB52B25ABBA7FD16E451252E /* StockCatalog.swift */,
+				4F5211E8ACE2B1AD1EA082C1 /* Recommendation.swift */,
+				237B6628F036E299A720D7E3 /* ReorderStore.swift */,
+				445813807415AB15879CAC6B /* NewIngredientSuggestion.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		BD0A7323F3CDD3246561E5AE /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				33BCC4A77989AFDDC3C18A66 /* QueensdaleBar.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		CB83EF06505FD9B047AD0714 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				6F0C8DF4325DB54104BCD7D5 /* ServingsScaler.swift */,
+				D9ADE6EA43B5D250F889508D /* ShoppingLinks.swift */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		364A905574593C0946D44506 /* QueensdaleBar */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F302C342FEFE56491D97DB24 /* Build configuration list for PBXNativeTarget "QueensdaleBar" */;
+			buildPhases = (
+				1B5C081297ECEEDA044F5CCD /* Sources */,
+				2CAAB66A314631148671511D /* Frameworks */,
+				86C41A8E1FFE291C73F82D25 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = QueensdaleBar;
+			productName = QueensdaleBar;
+			productReference = 33BCC4A77989AFDDC3C18A66 /* QueensdaleBar.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		AD6D87410BA6141D04BD6464 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1520;
+				LastUpgradeCheck = 2660;
+				TargetAttributes = {
+					364A905574593C0946D44506 = {
+						CreatedOnToolsVersion = 15.2;
+					};
+				};
+			};
+			buildConfigurationList = F0C6C65E990A25DDDE05CB12 /* Build configuration list for PBXProject "QueensdaleBar" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 2A1439311251A91A78DCECDE;
+			productRefGroup = BD0A7323F3CDD3246561E5AE /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				364A905574593C0946D44506 /* QueensdaleBar */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		86C41A8E1FFE291C73F82D25 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E40AE7C25FA9B09E87F506D1 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1B5C081297ECEEDA044F5CCD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1F0AE0DD325444B08C8CCDD1 /* ContentView.swift in Sources */,
+				E5D824486104737FD7681B6E /* QueensdaleBarApp.swift in Sources */,
+				C733BF97275728B4E823BB6B /* Theme.swift in Sources */,
+				BA04C4056629344B5555787B /* Cocktail.swift in Sources */,
+				71D78BA65786E00A343E0B96 /* CocktailData.swift in Sources */,
+				5ECB7D9A53BD85DBFA1DA69C /* StockCatalog.swift in Sources */,
+				0345760581D30DCF96B2CC06 /* Recommendation.swift in Sources */,
+				9AE629DF43A477ABF41313CF /* ServingsScaler.swift in Sources */,
+				B000CCE08AB48392088FE849 /* CocktailRow.swift in Sources */,
+				91443EDB80D5464816ABC619 /* MenuView.swift in Sources */,
+				6B80840C58E5E78C562CBA35 /* CocktailDetailView.swift in Sources */,
+				C665BD59C280AD5F03D6479D /* BarStockView.swift in Sources */,
+				7AE82B1C034F235ED53E482C /* RecommendationsView.swift in Sources */,
+				4B0513D065AD76BF8813B8F3 /* ReorderStore.swift in Sources */,
+				DC67B1BAE5BED8FAF63D5B78 /* ShoppingLinks.swift in Sources */,
+				791C04059D086F0FEB26AD48 /* NewIngredientSuggestion.swift in Sources */,
+				C79215C9A3DB2ECEB9CE8BE9 /* StockOrderView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		643C88C1C16E881542160E7B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Queensdale Bar";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.food-and-drink";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.queensdale.QueensdaleBar;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		7A0FF20A62FD20D888ED1EDB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Queensdale Bar";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.food-and-drink";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.queensdale.QueensdaleBar;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C8B0069D93E8D413E689B0FE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		CA606AD2E56FBC3BEBD82616 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		F0C6C65E990A25DDDE05CB12 /* Build configuration list for PBXProject "QueensdaleBar" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CA606AD2E56FBC3BEBD82616 /* Debug */,
+				C8B0069D93E8D413E689B0FE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F302C342FEFE56491D97DB24 /* Build configuration list for PBXNativeTarget "QueensdaleBar" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7A0FF20A62FD20D888ED1EDB /* Debug */,
+				643C88C1C16E881542160E7B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = AD6D87410BA6141D04BD6464 /* Project object */;
+}
