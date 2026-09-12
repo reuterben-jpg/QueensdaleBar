@@ -9,9 +9,14 @@
 /* Begin PBXBuildFile section */
 		0345760581D30DCF96B2CC06 /* Recommendation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F5211E8ACE2B1AD1EA082C1 /* Recommendation.swift */; };
 		1F0AE0DD325444B08C8CCDD1 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42EABE4F3CB5198D1DDED8B3 /* ContentView.swift */; };
+		206087FF1A09445192444A50 /* PrepContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FB35750E66D4D94B6BD87ED /* PrepContent.swift */; };
+		32A93C349762456BAAB1B920 /* FavoritesStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 606826E0AD9944BA8047117E /* FavoritesStore.swift */; };
+		39A3884E979F4D4BA5834991 /* BrandStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B807BF697B14700B4021EDA /* BrandStore.swift */; };
+		4B0513D065AD76BF8813B8F3 /* ReorderStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 237B6628F036E299A720D7E3 /* ReorderStore.swift */; };
 		5ECB7D9A53BD85DBFA1DA69C /* StockCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB52B25ABBA7FD16E451252E /* StockCatalog.swift */; };
 		6B80840C58E5E78C562CBA35 /* CocktailDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8FA31A5DFBDFCED437D3568 /* CocktailDetailView.swift */; };
 		71D78BA65786E00A343E0B96 /* CocktailData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D90DA046E8AF5AA494023E4 /* CocktailData.swift */; };
+		791C04059D086F0FEB26AD48 /* NewIngredientSuggestion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 445813807415AB15879CAC6B /* NewIngredientSuggestion.swift */; };
 		7AE82B1C034F235ED53E482C /* RecommendationsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B81356FE54A1A13648C6FAE0 /* RecommendationsView.swift */; };
 		91443EDB80D5464816ABC619 /* MenuView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6094A085AC25CFD50FCB369C /* MenuView.swift */; };
 		9AE629DF43A477ABF41313CF /* ServingsScaler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F0C8DF4325DB54104BCD7D5 /* ServingsScaler.swift */; };
@@ -19,34 +24,37 @@
 		BA04C4056629344B5555787B /* Cocktail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12E6D70F7CB75096073067D8 /* Cocktail.swift */; };
 		C665BD59C280AD5F03D6479D /* BarStockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22CE684C0D3C92155986B056 /* BarStockView.swift */; };
 		C733BF97275728B4E823BB6B /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44E2E2DB8C5CBBEE44333035 /* Theme.swift */; };
+		C79215C9A3DB2ECEB9CE8BE9 /* StockOrderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA4FA31980A049B34958C256 /* StockOrderView.swift */; };
+		DC67B1BAE5BED8FAF63D5B78 /* ShoppingLinks.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9ADE6EA43B5D250F889508D /* ShoppingLinks.swift */; };
 		E40AE7C25FA9B09E87F506D1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 731DE4452E7DD6822329DE30 /* Assets.xcassets */; };
 		E5D824486104737FD7681B6E /* QueensdaleBarApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E06EA3C32B597EB5E1E1CB09 /* QueensdaleBarApp.swift */; };
-		4B0513D065AD76BF8813B8F3 /* ReorderStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 237B6628F036E299A720D7E3 /* ReorderStore.swift */; };
-		DC67B1BAE5BED8FAF63D5B78 /* ShoppingLinks.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9ADE6EA43B5D250F889508D /* ShoppingLinks.swift */; };
-		791C04059D086F0FEB26AD48 /* NewIngredientSuggestion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 445813807415AB15879CAC6B /* NewIngredientSuggestion.swift */; };
-		C79215C9A3DB2ECEB9CE8BE9 /* StockOrderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA4FA31980A049B34958C256 /* StockOrderView.swift */; };
+		EC254FEB2E6443EFA5CC3B6D /* PrepView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 773420F010A547C9835FB67A /* PrepView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		0B807BF697B14700B4021EDA /* BrandStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrandStore.swift; sourceTree = "<group>"; };
 		12E6D70F7CB75096073067D8 /* Cocktail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Cocktail.swift; sourceTree = "<group>"; };
 		22CE684C0D3C92155986B056 /* BarStockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarStockView.swift; sourceTree = "<group>"; };
+		237B6628F036E299A720D7E3 /* ReorderStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReorderStore.swift; sourceTree = "<group>"; };
+		2FB35750E66D4D94B6BD87ED /* PrepContent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrepContent.swift; sourceTree = "<group>"; };
 		33BCC4A77989AFDDC3C18A66 /* QueensdaleBar.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = QueensdaleBar.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		42EABE4F3CB5198D1DDED8B3 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		445813807415AB15879CAC6B /* NewIngredientSuggestion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewIngredientSuggestion.swift; sourceTree = "<group>"; };
 		44E2E2DB8C5CBBEE44333035 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		4F5211E8ACE2B1AD1EA082C1 /* Recommendation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Recommendation.swift; sourceTree = "<group>"; };
 		5D90DA046E8AF5AA494023E4 /* CocktailData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CocktailData.swift; sourceTree = "<group>"; };
+		606826E0AD9944BA8047117E /* FavoritesStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesStore.swift; sourceTree = "<group>"; };
 		6094A085AC25CFD50FCB369C /* MenuView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuView.swift; sourceTree = "<group>"; };
 		6D934D9FEB5ABCDB06E864B2 /* CocktailRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CocktailRow.swift; sourceTree = "<group>"; };
 		6F0C8DF4325DB54104BCD7D5 /* ServingsScaler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServingsScaler.swift; sourceTree = "<group>"; };
 		731DE4452E7DD6822329DE30 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		773420F010A547C9835FB67A /* PrepView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrepView.swift; sourceTree = "<group>"; };
 		B81356FE54A1A13648C6FAE0 /* RecommendationsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecommendationsView.swift; sourceTree = "<group>"; };
 		B8FA31A5DFBDFCED437D3568 /* CocktailDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CocktailDetailView.swift; sourceTree = "<group>"; };
+		D9ADE6EA43B5D250F889508D /* ShoppingLinks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShoppingLinks.swift; sourceTree = "<group>"; };
+		DA4FA31980A049B34958C256 /* StockOrderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StockOrderView.swift; sourceTree = "<group>"; };
 		DB52B25ABBA7FD16E451252E /* StockCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StockCatalog.swift; sourceTree = "<group>"; };
 		E06EA3C32B597EB5E1E1CB09 /* QueensdaleBarApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QueensdaleBarApp.swift; sourceTree = "<group>"; };
-		237B6628F036E299A720D7E3 /* ReorderStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReorderStore.swift; sourceTree = "<group>"; };
-		D9ADE6EA43B5D250F889508D /* ShoppingLinks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShoppingLinks.swift; sourceTree = "<group>"; };
-		445813807415AB15879CAC6B /* NewIngredientSuggestion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewIngredientSuggestion.swift; sourceTree = "<group>"; };
-		DA4FA31980A049B34958C256 /* StockOrderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StockOrderView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -91,6 +99,7 @@
 				22CE684C0D3C92155986B056 /* BarStockView.swift */,
 				B81356FE54A1A13648C6FAE0 /* RecommendationsView.swift */,
 				DA4FA31980A049B34958C256 /* StockOrderView.swift */,
+				773420F010A547C9835FB67A /* PrepView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -104,6 +113,9 @@
 				4F5211E8ACE2B1AD1EA082C1 /* Recommendation.swift */,
 				237B6628F036E299A720D7E3 /* ReorderStore.swift */,
 				445813807415AB15879CAC6B /* NewIngredientSuggestion.swift */,
+				606826E0AD9944BA8047117E /* FavoritesStore.swift */,
+				2FB35750E66D4D94B6BD87ED /* PrepContent.swift */,
+				0B807BF697B14700B4021EDA /* BrandStore.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -211,6 +223,10 @@
 				DC67B1BAE5BED8FAF63D5B78 /* ShoppingLinks.swift in Sources */,
 				791C04059D086F0FEB26AD48 /* NewIngredientSuggestion.swift in Sources */,
 				C79215C9A3DB2ECEB9CE8BE9 /* StockOrderView.swift in Sources */,
+				39A3884E979F4D4BA5834991 /* BrandStore.swift in Sources */,
+				32A93C349762456BAAB1B920 /* FavoritesStore.swift in Sources */,
+				206087FF1A09445192444A50 /* PrepContent.swift in Sources */,
+				EC254FEB2E6443EFA5CC3B6D /* PrepView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -222,9 +238,13 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_STYLE = Automatic;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
+				CODE_SIGN_STYLE = Manual;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "";
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = UK8JXZ672C;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Queensdale Bar";
@@ -242,6 +262,8 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.queensdale.QueensdaleBar;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "QueensdaleBar App Store";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -256,6 +278,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_ASSET_PATHS = "";
+				DEVELOPMENT_TEAM = UK8JXZ672C;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Queensdale Bar";

@@ -11,12 +11,6 @@ struct NewIngredientSuggestion: Identifiable {
 enum SuggestionData {
     static let all: [NewIngredientSuggestion] = [
         NewIngredientSuggestion(
-            name: "Sweet (Rosso) Vermouth",
-            category: "Liqueurs & Fortified Wine",
-            unlocks: ["Negroni", "Boulevardier", "Americano"],
-            note: "The one bottle standing between the gin, Campari and Rye/Bourbon you already stock and three more Difford's Guide classics."
-        ),
-        NewIngredientSuggestion(
             name: "Cognac / Brandy",
             category: "Spirits & Base Liquors",
             unlocks: ["French Connection", "Sidecar"],
@@ -24,7 +18,7 @@ enum SuggestionData {
         ),
         NewIngredientSuggestion(
             name: "Maraschino Liqueur (e.g. Luxardo)",
-            category: "Liqueurs & Fortified Wine",
+            category: "Liqueurs & Wine",
             unlocks: ["Hemingway Special Daiquiri (Papa Doble)"],
             note: "Turns the white rum, pink grapefruit juice and lime already in stock into Hemingway's own daiquiri."
         ),

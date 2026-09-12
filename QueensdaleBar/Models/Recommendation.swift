@@ -37,7 +37,7 @@ enum RecommendationData {
         Recommendation(
             name: "Daiquiri",
             family: "Rum",
-            ingredients: ["White Rum", "Lime Juice", "Sugar Syrup"],
+            ingredients: ["Rum (Light)", "Lime Juice", "Sugar Syrup"],
             note: "The original rum sour — a natural companion to the Jungle Bird and Piña Colada already on your list.",
             urlString: "https://www.diffordsguide.com/cocktails/recipe/611/daiquiri-diffords-recipe"
         ),

@@ -1,12 +1,49 @@
 import SwiftUI
 
+private enum BatchUnit { case ml, servings }
+
 struct CocktailDetailView: View {
     let cocktail: Cocktail
     @State private var multiplier = 1
+    @State private var batchMultiplier: Double = 1
+    @State private var batchUnit: BatchUnit = .ml
+    @State private var batchInputText: String = ""
     @Environment(\.dismiss) private var dismiss
+    @EnvironmentObject var reorderStore: ReorderStore
+    @EnvironmentObject var favoritesStore: FavoritesStore
 
     private var overline: String {
-        [cocktail.tag, cocktail.glass].compactMap { $0 }.joined(separator: " · ").uppercased()
+        [cocktail.tag, cocktail.glass].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · ").uppercased()
+    }
+
+    private func isMissing(_ ingredient: Ingredient) -> Bool {
+        !reorderStore.effectiveOwnedNames().contains(ingredient.name)
+    }
+
+    private func formatNumber(_ n: Double) -> String {
+        let rounded = (n * 100).rounded() / 100
+        if rounded == rounded.rounded() { return String(Int(rounded)) }
+        let oneDecimal = (rounded * 10).rounded() / 10
+        return String(oneDecimal)
+    }
+
+    private func baseForCurrentUnit() -> Double {
+        batchUnit == .ml ? cocktail.baseVolumeMl : (cocktail.servings ?? 0)
+    }
+
+    private func setBatchUnit(_ unit: BatchUnit) {
+        batchUnit = unit
+        let base = unit == .ml ? cocktail.baseVolumeMl : (cocktail.servings ?? 0)
+        batchInputText = formatNumber(base * batchMultiplier)
+    }
+
+    private func recomputeBatchMultiplier() {
+        let base = baseForCurrentUnit()
+        guard let target = Double(batchInputText), target > 0, base > 0 else {
+            batchMultiplier = 1
+            return
+        }
+        batchMultiplier = target / base
     }
 
     var body: some View {
@@ -18,44 +55,61 @@ struct CocktailDetailView: View {
                             .font(.system(size: 10))
                             .tracking(3)
                             .foregroundStyle(Theme.gold)
-                        Text(cocktail.name)
-                            .font(.system(size: 32, weight: .light, design: .serif))
-                            .foregroundStyle(Theme.cream)
+                        HStack(alignment: .firstTextBaseline) {
+                            Text(cocktail.name)
+                                .font(.system(size: 32, weight: .light, design: .serif))
+                                .foregroundStyle(Theme.cream)
+                            Spacer(minLength: 8)
+                            if cocktail.canFavorite {
+                                Button {
+                                    favoritesStore.toggle(cocktail.name)
+                                } label: {
+                                    Image(systemName: favoritesStore.isFavorite(cocktail.name) ? "heart.fill" : "heart")
+                                        .font(.system(size: 20))
+                                        .foregroundStyle(favoritesStore.isFavorite(cocktail.name) ? Theme.gold : Theme.muted)
+                                }
+                                .buttonStyle(.plain)
+                            }
+                        }
                     }
 
-                    HStack {
-                        Text("SERVINGS")
-                            .font(.system(size: 10))
-                            .tracking(2)
-                            .foregroundStyle(Theme.muted)
-                        Spacer()
-                        Button {
-                            multiplier = max(1, multiplier - 1)
-                        } label: {
-                            Image(systemName: "minus")
+                    if cocktail.isBatchStyle {
+                        batchScalingBar
+                    } else {
+                        HStack {
+                            Text("SERVINGS")
+                                .font(.system(size: 10))
+                                .tracking(2)
                                 .foregroundStyle(Theme.muted)
-                                .frame(width: 28, height: 28)
-                                .overlay(RoundedRectangle(cornerRadius: 2).stroke(Theme.border))
-                        }
-                        Text("\(multiplier)")
-                            .font(.system(size: 22, design: .serif))
-                            .foregroundStyle(Theme.goldLight)
-                            .frame(minWidth: 26)
-                        Button {
-                            multiplier += 1
-                        } label: {
-                            Image(systemName: "plus")
+                            Spacer()
+                            Button {
+                                multiplier = max(1, multiplier - 1)
+                            } label: {
+                                Image(systemName: "minus")
+                                    .foregroundStyle(Theme.muted)
+                                    .frame(width: 28, height: 28)
+                                    .overlay(RoundedRectangle(cornerRadius: 2).stroke(Theme.border))
+                            }
+                            Text("\(multiplier)")
+                                .font(.system(size: 22, design: .serif))
+                                .foregroundStyle(Theme.goldLight)
+                                .frame(minWidth: 26)
+                            Button {
+                                multiplier += 1
+                            } label: {
+                                Image(systemName: "plus")
+                                    .foregroundStyle(Theme.muted)
+                                    .frame(width: 28, height: 28)
+                                    .overlay(RoundedRectangle(cornerRadius: 2).stroke(Theme.border))
+                            }
+                            Text("SERVES")
+                                .font(.system(size: 9))
+                                .tracking(2)
                                 .foregroundStyle(Theme.muted)
-                                .frame(width: 28, height: 28)
-                                .overlay(RoundedRectangle(cornerRadius: 2).stroke(Theme.border))
                         }
-                        Text("SERVES")
-                            .font(.system(size: 9))
-                            .tracking(2)
-                            .foregroundStyle(Theme.muted)
+                        .padding(14)
+                        .background(Theme.card)
                     }
-                    .padding(14)
-                    .background(Theme.card)
 
                     VStack(alignment: .leading, spacing: 0) {
                         Text("INGREDIENTS")
@@ -65,11 +119,16 @@ struct CocktailDetailView: View {
                             .padding(.bottom, 14)
 
                         ForEach(Array(cocktail.ingredients.enumerated()), id: \.element.id) { index, ingredient in
+                            let missing = isMissing(ingredient)
                             HStack {
-                                Text(ingredient.name)
-                                    .foregroundStyle(Theme.cream)
+                                Text(ingredient.name + (missing ? " (missing)" : ""))
+                                    .foregroundStyle(missing ? Theme.accent : Theme.cream)
                                 Spacer(minLength: 12)
-                                Text(ServingsScaler.scale(ingredient.amount, by: multiplier))
+                                Text(ServingsScaler.scale(
+                                    ingredient.amount,
+                                    by: cocktail.isBatchStyle ? batchMultiplier : Double(multiplier),
+                                    scalable: ingredient.scalable
+                                ))
                                     .foregroundStyle(Theme.gold)
                             }
                             .font(.system(size: 14))
@@ -108,5 +167,54 @@ struct CocktailDetailView: View {
             }
         }
         .preferredColorScheme(.dark)
+        .onAppear {
+            if cocktail.isBatchStyle {
+                batchInputText = formatNumber(cocktail.baseVolumeMl)
+            }
+        }
+    }
+
+    private var batchScalingBar: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 8) {
+                unitButton("ML", isActive: batchUnit == .ml) { setBatchUnit(.ml) }
+                unitButton("SERVINGS", isActive: batchUnit == .servings) { setBatchUnit(.servings) }
+            }
+            HStack {
+                Text(batchUnit == .ml ? "TARGET VOLUME (ML)" : "NUMBER OF SERVINGS")
+                    .font(.system(size: 9))
+                    .tracking(2)
+                    .foregroundStyle(Theme.muted)
+                Spacer()
+                TextField("", text: $batchInputText)
+                    .keyboardType(.decimalPad)
+                    .multilineTextAlignment(.center)
+                    .font(.system(size: 18, design: .serif))
+                    .foregroundStyle(Theme.goldLight)
+                    .frame(width: 80)
+                    .padding(6)
+                    .overlay(RoundedRectangle(cornerRadius: 2).stroke(Theme.border))
+                    .onChange(of: batchInputText) { _ in recomputeBatchMultiplier() }
+            }
+            Text("≈ \(formatNumber(batchMultiplier))× base recipe")
+                .font(.system(size: 10))
+                .tracking(1)
+                .foregroundStyle(Theme.muted)
+        }
+        .padding(14)
+        .background(Theme.card)
+    }
+
+    private func unitButton(_ title: String, isActive: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title)
+                .font(.system(size: 9))
+                .tracking(1.5)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 6)
+                .foregroundStyle(isActive ? Theme.gold : Theme.muted)
+                .overlay(RoundedRectangle(cornerRadius: 2).stroke(isActive ? Theme.gold : Theme.border, lineWidth: 1))
+        }
+        .buttonStyle(.plain)
     }
 }

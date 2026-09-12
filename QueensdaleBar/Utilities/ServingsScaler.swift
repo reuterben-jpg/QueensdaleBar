@@ -12,7 +12,12 @@ enum ServingsScaler {
     )
 
     static func scale(_ amount: String, by multiplier: Int) -> String {
+        scale(amount, by: Double(multiplier))
+    }
+
+    static func scale(_ amount: String, by multiplier: Double, scalable: Bool = true) -> String {
         guard multiplier != 1 else { return amount }
+        guard scalable else { return amount }
         if amount.contains("–") || amount.contains("—") || amount.contains("-") { return amount }
         guard let regex = amountPattern else { return amount }
 
@@ -29,11 +34,17 @@ enum ServingsScaler {
         let rest = group(3)
 
         let qty = fractions[qtyRaw] ?? Double(qtyRaw) ?? 1
-        let scaled = qty * Double(multiplier)
+        var scaled = qty * multiplier
+        if isDash(rest) { scaled = (scaled * 2).rounded() / 2 }
         let num = formatNumber(scaled)
 
         if rest.isEmpty { return num }
         return num + sep + pluralize(rest, scaled)
+    }
+
+    private static func isDash(_ word: String) -> Bool {
+        let lower = word.lowercased()
+        return lower == "dash" || lower == "dashes"
     }
 
     private static func formatNumber(_ n: Double) -> String {

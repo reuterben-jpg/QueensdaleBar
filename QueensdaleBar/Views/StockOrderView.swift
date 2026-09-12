@@ -7,10 +7,6 @@ struct StockOrderView: View {
         reorderStore.reorderNames.sorted()
     }
 
-    private var pendingSuggestions: [NewIngredientSuggestion] {
-        SuggestionData.all.filter { !reorderStore.isOwnedExtra($0.name) }
-    }
-
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -36,34 +32,13 @@ struct StockOrderView: View {
                             .padding(.bottom, 12)
 
                         if reorderList.isEmpty {
-                            Text("Nothing marked yet — open Bar Stock and tap the cart icon next to anything running low.")
+                            Text("Nothing marked yet — open Bar Stock, expand a spirit's brands, and tap Reorder on the bottle you want.")
                                 .font(.system(size: 13))
                                 .foregroundStyle(Theme.muted)
                                 .padding(.vertical, 8)
                         } else {
                             ForEach(reorderList, id: \.self) { name in
                                 ReorderRow(name: name)
-                            }
-                        }
-                    }
-
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text("Broaden Your Bar")
-                            .font(.system(size: 20, weight: .light, design: .serif))
-                            .foregroundStyle(Theme.goldLight)
-                        Text("Three bottles that would unlock real Difford's Guide classics with what's already in stock.")
-                            .font(.system(size: 13))
-                            .foregroundStyle(Theme.muted)
-                            .padding(.bottom, 4)
-
-                        if pendingSuggestions.isEmpty {
-                            Text("All three suggestions are already in your bar — check Bar Stock to see them.")
-                                .font(.system(size: 13))
-                                .foregroundStyle(Theme.muted)
-                                .padding(.vertical, 8)
-                        } else {
-                            ForEach(pendingSuggestions) { suggestion in
-                                SuggestionRow(suggestion: suggestion)
                             }
                         }
                     }
@@ -81,6 +56,24 @@ struct StockOrderView: View {
 private struct ReorderRow: View {
     let name: String
     @EnvironmentObject var reorderStore: ReorderStore
+    @EnvironmentObject var brandStore: BrandStore
+
+    // A queued name can be either a generic ingredient or a specific brand —
+    // brands need to mark ownership in BrandStore (and their parent spirit),
+    // not the generic "extra ingredient" tracking ReorderStore uses on its own.
+    private func markReceived() {
+        if let ingredient = brandStore.ingredient(forBrand: name) {
+            brandStore.markOwned(ingredient, name)
+            if StockCatalog.ingredientIndex()[ingredient] != nil {
+                reorderStore.setMissing(ingredient, isMissing: false)
+            } else {
+                reorderStore.markInBar(ingredient)
+            }
+            reorderStore.toggle(name)
+        } else {
+            reorderStore.markInBar(name)
+        }
+    }
 
     var body: some View {
         HStack {
@@ -95,7 +88,7 @@ private struct ReorderRow: View {
                     .foregroundStyle(Theme.goldLight)
             }
             Button {
-                reorderStore.markInBar(name)
+                markReceived()
             } label: {
                 Text("In Bar")
                     .font(.system(size: 10))
@@ -115,65 +108,5 @@ private struct ReorderRow: View {
         }
         .padding(.vertical, 12)
         Divider().background(Theme.border)
-    }
-}
-
-private struct SuggestionRow: View {
-    let suggestion: NewIngredientSuggestion
-    @EnvironmentObject var reorderStore: ReorderStore
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(alignment: .firstTextBaseline) {
-                Text(suggestion.name)
-                    .font(.system(size: 18, weight: .light, design: .serif))
-                    .foregroundStyle(Theme.cream)
-                Spacer(minLength: 8)
-                Text(suggestion.category.uppercased())
-                    .font(.system(size: 8))
-                    .tracking(1.2)
-                    .foregroundStyle(Theme.gold)
-                    .multilineTextAlignment(.trailing)
-            }
-            Text("Unlocks \(suggestion.unlocks.joined(separator: ", "))")
-                .font(.system(size: 13, design: .serif))
-                .italic()
-                .foregroundStyle(Theme.muted)
-            Text(suggestion.note)
-                .font(.system(size: 13))
-                .foregroundStyle(Theme.cream.opacity(0.65))
-
-            HStack(spacing: 20) {
-                Link(destination: ShoppingLinks.masterOfMaltURL(for: suggestion.name)) {
-                    Text("Shop on Master of Malt ↗")
-                        .font(.system(size: 9))
-                        .tracking(1)
-                        .foregroundStyle(Theme.goldLight)
-                }
-                Button {
-                    reorderStore.toggle(suggestion.name)
-                } label: {
-                    Text(reorderStore.isMarked(suggestion.name) ? "Added to order ✓" : "Add to order")
-                        .font(.system(size: 9))
-                        .tracking(1)
-                        .foregroundStyle(reorderStore.isMarked(suggestion.name) ? Theme.muted : Theme.gold)
-                }
-                .buttonStyle(.plain)
-                Button {
-                    reorderStore.markInBar(suggestion.name)
-                } label: {
-                    Text("Mark In Bar")
-                        .font(.system(size: 9))
-                        .tracking(1)
-                        .foregroundStyle(Theme.goldLight)
-                }
-                .buttonStyle(.plain)
-            }
-            .padding(.top, 2)
-        }
-        .padding(.vertical, 16)
-        .overlay(alignment: .bottom) {
-            Divider().background(Theme.border)
-        }
     }
 }

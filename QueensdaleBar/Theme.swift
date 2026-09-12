@@ -22,4 +22,5 @@ enum Theme {
     static let goldLight = Color(hex: "e8c97a")
     static let cream = Color(hex: "f5f0e8")
     static let muted = Color(hex: "7a6f62")
+    static let accent = Color(hex: "8b3a2a")
 }

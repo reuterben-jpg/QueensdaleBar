@@ -7,27 +7,35 @@ private struct FilterOption: Identifiable {
 }
 
 private enum MenuMode: String, CaseIterable {
-    case style = "By Style"
-    case spirit = "By Spirit"
-    case condiments = "Condiments"
+    case menu = "Menu"
+    case favorites = "Favourites"
+}
+
+private enum SortMode: String, CaseIterable {
+    case alphabetical = "Alphabetical"
+    case bySpirit = "By Spirit"
+    case byStyle = "By Style"
 }
 
 struct MenuView: View {
-    @State private var mode: MenuMode = .style
+    @State private var mode: MenuMode = .menu
     @State private var styleFilter = "all"
     @State private var spiritFilter = "all"
+    @State private var sortMode: SortMode = .byStyle
     @State private var selectedCocktail: Cocktail?
+    @EnvironmentObject var favoritesStore: FavoritesStore
 
     private let styleOptions = [
-        FilterOption(value: "all", label: "All"),
+        FilterOption(value: "all", label: "All Styles"),
         FilterOption(value: "sour", label: "Sours"),
         FilterOption(value: "martini", label: "Martinis"),
         FilterOption(value: "classic", label: "Classics"),
         FilterOption(value: "batch", label: "Batch"),
+        FilterOption(value: "frozen", label: "Frozen"),
     ]
 
     private let spiritOptions = [
-        FilterOption(value: "all", label: "All"),
+        FilterOption(value: "all", label: "All Spirits"),
         FilterOption(value: "vodka", label: "Vodka"),
         FilterOption(value: "gin", label: "Gin"),
         FilterOption(value: "tequila", label: "Tequila / Mezcal"),
@@ -39,15 +47,50 @@ struct MenuView: View {
 
     private var filteredCocktails: [Cocktail] {
         switch mode {
-        case .style:
-            let base = CocktailData.realCocktails
-            return styleFilter == "all" ? base : base.filter { $0.category.rawValue == styleFilter }
-        case .spirit:
-            let base = CocktailData.realCocktails
-            return spiritFilter == "all" ? base : base.filter { $0.spirits.contains(spiritFilter) }
-        case .condiments:
-            return CocktailData.condiments
+        case .menu:
+            var base = CocktailData.realCocktails
+            if styleFilter != "all" { base = base.filter { $0.category.rawValue == styleFilter } }
+            if spiritFilter != "all" { base = base.filter { $0.spirits.contains(spiritFilter) } }
+            // Browsing "All Spirits" without explicitly asking for the Batch style
+            // shouldn't surface batch-format drinks — Eleven 35 is the one exception.
+            if spiritFilter == "all" && styleFilter != "batch" {
+                base = base.filter { $0.category != .batch || $0.name == "Eleven 35" }
+            }
+            return sorted(base)
+        case .favorites:
+            return CocktailData.realCocktails
+                .filter { favoritesStore.isFavorite($0.name) }
+                .sorted { $0.name < $1.name }
         }
+    }
+
+    private func sorted(_ cocktails: [Cocktail]) -> [Cocktail] {
+        switch sortMode {
+        case .alphabetical:
+            return cocktails.sorted { $0.name < $1.name }
+        case .bySpirit:
+            return cocktails.sorted { a, b in
+                let (ai, bi) = (spiritRank(a), spiritRank(b))
+                return ai == bi ? a.name < b.name : ai < bi
+            }
+        case .byStyle:
+            return cocktails.sorted { a, b in
+                let (ai, bi) = (styleRank(a), styleRank(b))
+                return ai == bi ? a.name < b.name : ai < bi
+            }
+        }
+    }
+
+    private func spiritRank(_ cocktail: Cocktail) -> Int {
+        guard let first = cocktail.spirits.first,
+              let index = spiritOptions.firstIndex(where: { $0.value == first }) else {
+            return spiritOptions.count
+        }
+        return index
+    }
+
+    private func styleRank(_ cocktail: Cocktail) -> Int {
+        styleOptions.firstIndex { $0.value == cocktail.category.rawValue } ?? styleOptions.count
     }
 
     var body: some View {
@@ -66,10 +109,19 @@ struct MenuView: View {
                     spiritFilter = "all"
                 }
 
-                if mode == .style {
+                if mode == .menu {
                     filterChips(styleOptions, selection: $styleFilter)
-                } else if mode == .spirit {
                     filterChips(spiritOptions, selection: $spiritFilter)
+                    sortMenu
+                } else if mode == .favorites {
+                    Text("Cocktails you've hearted — tap the heart on any recipe to add or remove it here.")
+                        .font(.system(size: 13, design: .serif))
+                        .italic()
+                        .foregroundStyle(Theme.muted)
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, 24)
+                        .padding(.top, 14)
+                        .padding(.bottom, 4)
                 }
 
                 List(filteredCocktails) { cocktail in
@@ -99,8 +151,8 @@ struct MenuView: View {
                 .tracking(6)
                 .foregroundStyle(Theme.gold)
             HStack(spacing: 6) {
-                Text("34").italic().foregroundStyle(Theme.goldLight)
-                Text("Queensdale").foregroundStyle(Theme.cream)
+                Text("Queensdale").italic().foregroundStyle(Theme.goldLight)
+                Text("Bar").foregroundStyle(Theme.cream)
             }
             .font(.system(size: 30, weight: .light, design: .serif))
             Text("COCKTAIL LIST")
@@ -110,6 +162,36 @@ struct MenuView: View {
         }
         .padding(.top, 12)
         .padding(.bottom, 4)
+    }
+
+    private var sortMenu: some View {
+        HStack(spacing: 6) {
+            Text("SORT")
+                .font(.system(size: 10))
+                .tracking(1.5)
+                .foregroundStyle(Theme.muted)
+            Menu {
+                ForEach(SortMode.allCases, id: \.self) { option in
+                    Button {
+                        sortMode = option
+                    } label: {
+                        Text(option.rawValue)
+                    }
+                }
+            } label: {
+                HStack(spacing: 3) {
+                    Text(sortMode.rawValue.uppercased())
+                    Image(systemName: "chevron.down")
+                        .font(.system(size: 8, weight: .semibold))
+                }
+                .font(.system(size: 10))
+                .tracking(1.5)
+                .foregroundStyle(Theme.gold)
+            }
+            Spacer()
+        }
+        .padding(.horizontal)
+        .padding(.bottom, 8)
     }
 
     @ViewBuilder

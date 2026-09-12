@@ -8,33 +8,40 @@ struct StockCategoryData {
 enum StockCatalog {
     static let categories: [StockCategoryData] = [
         StockCategoryData(label: "Spirits & Base Liquors", items: [
-            "Pisco", "Mezcal", "Vodka", "Vodka (apple)", "Vodka (or Sake)",
-            "Tequila Reposado", "Tequila Blanco or Reposado", "Fortaleza Blanco",
-            "Gin", "Hendrick's Gin", "White Rum", "Dark Rum", "Rum / Rye / Bourbon",
-            "Nikka Whisky", "Lagavulin", "Champagne (to serve)",
+            "Bourbon", "Gin", "Mezcal",
+            "Pisco", "Rum (Dark)", "Rum (Light)", "Rye", "Tequila Anejo", "Tequila Blanco",
+            "Tequila Reposado", "Vodka", "Vodka (apple)", "Whisky",
         ]),
-        StockCategoryData(label: "Liqueurs & Fortified Wine", items: [
-            "Amaretto", "Kahlúa", "Triple Sec", "Triple Sec / Cointreau",
-            "Lychee Liqueur", "Dry Vermouth (Dolin Blanc)", "Aperol", "Campari", "Yellow Chartreuse",
+        StockCategoryData(label: "Liqueurs & Wine", items: [
+            "Amaretto", "Aperol", "Campari", "Champagne (to serve)", "Dry Curaçao",
+            "Kahlúa", "Lychee Liqueur", "Maraschino Liqueur", "Sake",
+            "Triple Sec", "Vermouth (Dry)", "Vermouth (Sweet)", "Yellow Chartreuse",
         ]),
         StockCategoryData(label: "Syrups & Sweeteners", items: [
-            "Sugar Syrup", "Sugar Syrup (salted)", "Agave Nectar", "Agave Syrup",
-            "Ginger Syrup", "Passionfruit Syrup", "Vanilla Syrup", "Simple Syrup",
-            "Honey Water", "Honey Syrup (2:1)", "Lime Cordial / Sugar Syrup",
+            "Agave Nectar", "Agave Syrup", "Ginger Syrup", "Honey Syrup (2:1)",
+            "Honey Water", "Lime Cordial / Sugar Syrup", "Passionfruit Syrup",
+            "Simple Syrup", "Sugar Syrup", "Sugar Syrup (salted)", "Vanilla Syrup",
         ]),
         StockCategoryData(label: "Juices & Fresh Produce", items: [
-            "Lemon or Lime", "Lime", "Lime Juice", "Lemon Juice", "Fresh Lime Juice",
-            "Fresh Lemon Juice", "Fresh Passionfruit", "Passionfruit (to float)",
-            "Passionfruit Purée", "Pineapple Juice", "Coco López", "Lychee Juice",
-            "Tomato Juice", "Pink Grapefruit Juice", "Pink Grapefruit Soda", "Whole Milk",
+            "Coco López", "Fresh Lemon Juice", "Fresh Lime Juice", "Fresh Passionfruit",
+            "Lemon Juice", "Lime Juice", "Lychee Juice",
+            "Passionfruit", "Passionfruit Purée", "Pineapple Juice",
+            "Pink Grapefruit Juice", "Pink Grapefruit Soda", "Tomato Juice", "Whole Milk",
         ]),
         StockCategoryData(label: "Bitters, Sauces & Seasoning", items: [
-            "Bitters", "Orange Bitters", "Angostura Bitters", "Mole Bitters",
-            "Worcestershire Sauce", "Pepper Sauce", "Island Girl Hot Sauce", "Horseradish",
-            "Black Pepper", "Celery Salt", "Salt", "Saline / Salt", "Saline Solution",
-            "Tajín", "Togarashi",
+            "Angostura Bitters", "Bitters", "Black Pepper", "Celery Salt", "Horseradish",
+            "Island Girl Hot Sauce", "Mole Bitters", "Orange Bitters", "Pepper Sauce",
+            "Saline / Salt", "Saline Solution", "Salt", "Tajín", "Togarashi", "Worcestershire Sauce",
         ]),
-        StockCategoryData(label: "Other", items: ["Egg White", "Water", "Lemon Twist"]),
+        StockCategoryData(label: "Other", items: ["Egg White", "Lemon Twist", "Water"]),
+    ]
+
+    // Brands pre-seeded the first time the app loads, mirroring bottles that used
+    // to be listed as standalone ingredients before being folded into their base spirit.
+    static let defaultBrands: [String: [String]] = [
+        "Gin": ["Hendrick's"],
+        "Tequila Blanco": ["Fortaleza"],
+        "Whisky": ["Lagavulin", "Nikka Whisky"],
     ]
 
     static func cleanQueryTerm(_ name: String) -> String {
