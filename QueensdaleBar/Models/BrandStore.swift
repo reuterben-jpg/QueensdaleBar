@@ -13,6 +13,26 @@ final class BrandStore: ObservableObject {
         brandsByIngredient = UserDefaults.standard.dictionary(forKey: brandsKey) as? [String: [String]] ?? [:]
         ownedBrandKeys = Set(UserDefaults.standard.stringArray(forKey: ownedKey) ?? [])
         seedDefaultsOnce()
+        migrateKahluaToBrand()
+    }
+
+    // The seed-once flag above has already fired for existing installs, so a
+    // brand newly added to StockCatalog.defaultBrands after that (like Kahlúa,
+    // when this item was renamed from standalone "Kahlúa" to the generic
+    // "Coffee Liqueur") wouldn't otherwise appear for them. Runs every launch,
+    // idempotently.
+    private func migrateKahluaToBrand() {
+        var list = brandsByIngredient["Coffee Liqueur"] ?? []
+        if !list.contains("Kahlúa") {
+            list.append("Kahlúa")
+            brandsByIngredient["Coffee Liqueur"] = list
+            UserDefaults.standard.set(brandsByIngredient, forKey: brandsKey)
+        }
+        let k = key("Coffee Liqueur", "Kahlúa")
+        if !ownedBrandKeys.contains(k) {
+            ownedBrandKeys.insert(k)
+            UserDefaults.standard.set(Array(ownedBrandKeys), forKey: ownedKey)
+        }
     }
 
     // Seeds StockCatalog.defaultBrands into storage exactly once, the first time

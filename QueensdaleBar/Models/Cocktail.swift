@@ -38,10 +38,13 @@ struct Cocktail: Identifiable {
     let ingredients: [Ingredient]
     let notes: String?
     let servings: Double?
+    let garnish: String?
+    let glassNote: String?
 
     init(
         name: String, tag: String, category: CocktailCategory, glass: String?,
-        spirits: [String], ingredients: [Ingredient], notes: String?, servings: Double? = nil
+        spirits: [String], ingredients: [Ingredient], notes: String?, servings: Double? = nil,
+        garnish: String? = nil, glassNote: String? = nil
     ) {
         self.name = name
         self.tag = tag
@@ -51,10 +54,18 @@ struct Cocktail: Identifiable {
         self.ingredients = ingredients
         self.notes = notes
         self.servings = servings
+        self.garnish = garnish
+        self.glassNote = glassNote
     }
 
     var canFavorite: Bool {
         category != .batch || name == "Eleven 35"
+    }
+
+    // A couple of names (Margarita, Negroni) are shared between an unrelated
+    // classic and batch recipe, so favouriting needs a key that tells them apart.
+    var favoriteKey: String {
+        "\(name)|||\(category.rawValue)"
     }
 
     var isBatchStyle: Bool {

@@ -28,10 +28,10 @@ struct CocktailRow: View {
                 }
                 if cocktail.canFavorite {
                     Button {
-                        favoritesStore.toggle(cocktail.name)
+                        favoritesStore.toggle(cocktail.favoriteKey)
                     } label: {
-                        Image(systemName: favoritesStore.isFavorite(cocktail.name) ? "heart.fill" : "heart")
-                            .foregroundStyle(favoritesStore.isFavorite(cocktail.name) ? Theme.gold : Theme.muted)
+                        Image(systemName: favoritesStore.isFavorite(cocktail.favoriteKey) ? "heart.fill" : "heart")
+                            .foregroundStyle(favoritesStore.isFavorite(cocktail.favoriteKey) ? Theme.gold : Theme.muted)
                     }
                     .buttonStyle(.plain)
                 }

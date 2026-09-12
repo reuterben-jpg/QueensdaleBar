@@ -14,7 +14,7 @@ enum StockCatalog {
         ]),
         StockCategoryData(label: "Liqueurs & Wine", items: [
             "Amaretto", "Aperol", "Campari", "Champagne (to serve)", "Dry Curaçao",
-            "Kahlúa", "Lychee Liqueur", "Maraschino Liqueur", "Sake",
+            "Coffee Liqueur", "Green Chartreuse", "Lychee Liqueur", "Maraschino Liqueur", "Sake",
             "Triple Sec", "Vermouth (Dry)", "Vermouth (Sweet)", "Yellow Chartreuse",
         ]),
         StockCategoryData(label: "Syrups & Sweeteners", items: [
@@ -42,6 +42,7 @@ enum StockCatalog {
         "Gin": ["Hendrick's"],
         "Tequila Blanco": ["Fortaleza"],
         "Whisky": ["Lagavulin", "Nikka Whisky"],
+        "Coffee Liqueur": ["Kahlúa"],
     ]
 
     static func cleanQueryTerm(_ name: String) -> String {

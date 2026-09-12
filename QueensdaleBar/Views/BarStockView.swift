@@ -30,12 +30,20 @@ struct BarStockView: View {
     @EnvironmentObject var reorderStore: ReorderStore
     @State private var expandedNames: Set<String> = []
     @State private var allExpanded = false
+    @State private var searchQuery = ""
 
     private func items(for category: StockCategoryData) -> [String] {
         let ownedExtras = SuggestionData.all
             .filter { $0.category == category.label && reorderStore.isOwnedExtra($0.name) && index[$0.name] == nil }
             .map(\.name)
         return (category.items + ownedExtras).sorted()
+    }
+
+    private func filteredItems(for category: StockCategoryData) -> [String] {
+        let all = items(for: category)
+        let query = searchQuery.trimmingCharacters(in: .whitespaces).lowercased()
+        guard !query.isEmpty else { return all }
+        return all.filter { $0.lowercased().contains(query) }
     }
 
     private func toggleExpandAll() {
@@ -65,6 +73,28 @@ struct BarStockView: View {
                     .frame(maxWidth: .infinity)
                     .padding(.top, 8)
 
+                    HStack(spacing: 8) {
+                        Image(systemName: "magnifyingglass")
+                            .font(.system(size: 13))
+                            .foregroundStyle(Theme.muted)
+                        TextField("Search bar stock…", text: $searchQuery)
+                            .font(.system(size: 13))
+                            .foregroundStyle(Theme.cream)
+                            .textFieldStyle(.plain)
+                            .autocorrectionDisabled()
+                        if !searchQuery.isEmpty {
+                            Button {
+                                searchQuery = ""
+                            } label: {
+                                Image(systemName: "xmark.circle.fill")
+                                    .foregroundStyle(Theme.muted)
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                    .padding(10)
+                    .overlay(RoundedRectangle(cornerRadius: 2).stroke(Theme.border))
+
                     HStack {
                         Spacer()
                         Button(action: toggleExpandAll) {
@@ -79,8 +109,16 @@ struct BarStockView: View {
                         .buttonStyle(.plain)
                     }
 
+                    if searchQuery.trimmingCharacters(in: .whitespaces).isEmpty == false
+                        && StockCatalog.categories.allSatisfy({ filteredItems(for: $0).isEmpty }) {
+                        Text("No stock items match \"\(searchQuery)\".")
+                            .font(.system(size: 13))
+                            .foregroundStyle(Theme.muted)
+                            .frame(maxWidth: .infinity)
+                    }
+
                     ForEach(StockCatalog.categories, id: \.label) { category in
-                        let categoryItems = items(for: category)
+                        let categoryItems = filteredItems(for: category)
                         if !categoryItems.isEmpty {
                             VStack(alignment: .leading, spacing: 0) {
                                 Text(category.label)
@@ -117,7 +155,7 @@ struct BarStockView: View {
     }
 }
 
-let noBrandStockCategories: Set<String> = ["Bitters, Sauces & Seasoning", "Juices & Fresh Produce"]
+let noBrandStockCategories: Set<String> = ["Bitters, Sauces & Seasoning", "Juices & Fresh Produce", "Other"]
 let islandGirlVariants = ["Original", "Slight"]
 let islandGirlReorderURL = URL(string: "https://www.islandgirl.kitchen/products/island-girl-hot-sauce-original")!
 

@@ -22,6 +22,9 @@ struct MenuView: View {
     @State private var styleFilter = "all"
     @State private var spiritFilter = "all"
     @State private var sortMode: SortMode = .byStyle
+    @State private var searchQuery = ""
+    @State private var favoritesSearchQuery = ""
+    @State private var filtersVisible = true
     @State private var selectedCocktail: Cocktail?
     @EnvironmentObject var favoritesStore: FavoritesStore
 
@@ -56,11 +59,25 @@ struct MenuView: View {
             if spiritFilter == "all" && styleFilter != "batch" {
                 base = base.filter { $0.category != .batch || $0.name == "Eleven 35" }
             }
+            let query = searchQuery.trimmingCharacters(in: .whitespaces).lowercased()
+            if !query.isEmpty {
+                base = base.filter { c in
+                    c.name.lowercased().contains(query) ||
+                    c.ingredients.contains { $0.name.lowercased().contains(query) }
+                }
+            }
             return sorted(base)
         case .favorites:
-            return CocktailData.realCocktails
-                .filter { favoritesStore.isFavorite($0.name) }
-                .sorted { $0.name < $1.name }
+            var favs = CocktailData.realCocktails
+                .filter { favoritesStore.isFavorite($0.favoriteKey) }
+            let query = favoritesSearchQuery.trimmingCharacters(in: .whitespaces).lowercased()
+            if !query.isEmpty {
+                favs = favs.filter { c in
+                    c.name.lowercased().contains(query) ||
+                    c.ingredients.contains { $0.name.lowercased().contains(query) }
+                }
+            }
+            return favs.sorted { $0.name < $1.name }
         }
     }
 
@@ -110,8 +127,12 @@ struct MenuView: View {
                 }
 
                 if mode == .menu {
-                    filterChips(styleOptions, selection: $styleFilter)
-                    filterChips(spiritOptions, selection: $spiritFilter)
+                    searchBar(text: $searchQuery, placeholder: "Search cocktails or ingredients…")
+                    filtersToggleRow
+                    if filtersVisible {
+                        filterChips(styleOptions, selection: $styleFilter)
+                        filterChips(spiritOptions, selection: $spiritFilter)
+                    }
                     sortMenu
                 } else if mode == .favorites {
                     Text("Cocktails you've hearted — tap the heart on any recipe to add or remove it here.")
@@ -122,6 +143,7 @@ struct MenuView: View {
                         .padding(.horizontal, 24)
                         .padding(.top, 14)
                         .padding(.bottom, 4)
+                    searchBar(text: $favoritesSearchQuery, placeholder: "Search favourites…")
                 }
 
                 List(filteredCocktails) { cocktail in
@@ -162,6 +184,52 @@ struct MenuView: View {
         }
         .padding(.top, 12)
         .padding(.bottom, 4)
+    }
+
+    private func searchBar(text: Binding<String>, placeholder: String) -> some View {
+        HStack(spacing: 8) {
+            Image(systemName: "magnifyingglass")
+                .font(.system(size: 13))
+                .foregroundStyle(Theme.muted)
+            TextField(placeholder, text: text)
+                .font(.system(size: 13))
+                .foregroundStyle(Theme.cream)
+                .textFieldStyle(.plain)
+                .autocorrectionDisabled()
+            if !text.wrappedValue.isEmpty {
+                Button {
+                    text.wrappedValue = ""
+                } label: {
+                    Image(systemName: "xmark.circle.fill")
+                        .foregroundStyle(Theme.muted)
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding(10)
+        .overlay(RoundedRectangle(cornerRadius: 2).stroke(Theme.border))
+        .padding(.horizontal)
+        .padding(.top, 6)
+    }
+
+    private var filtersToggleRow: some View {
+        HStack {
+            Spacer()
+            Button {
+                filtersVisible.toggle()
+            } label: {
+                HStack(spacing: 4) {
+                    Text(filtersVisible ? "HIDE FILTERS" : "SHOW FILTERS")
+                    Image(systemName: filtersVisible ? "chevron.up" : "chevron.down")
+                        .font(.system(size: 8, weight: .semibold))
+                }
+                .font(.system(size: 10))
+                .tracking(1.5)
+                .foregroundStyle(Theme.muted)
+            }
+        }
+        .padding(.horizontal)
+        .padding(.top, 6)
     }
 
     private var sortMenu: some View {
@@ -216,7 +284,7 @@ struct MenuView: View {
                 }
             }
             .padding(.horizontal)
-            .padding(.vertical, 10)
+            .padding(.vertical, 6)
         }
     }
 }

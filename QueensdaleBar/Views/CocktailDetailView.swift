@@ -46,6 +46,26 @@ struct CocktailDetailView: View {
         batchMultiplier = target / base
     }
 
+    // Splits a method paragraph into separate lines at sentence boundaries — only
+    // where a period is followed by a capitalised word, so abbreviations like
+    // "approx. 8 servings" (a digit, not a new sentence) aren't split apart.
+    private func splitNotesIntoLines(_ notes: String) -> [String] {
+        guard let regex = try? NSRegularExpression(pattern: #"\.\s+(?=[A-Z])"#) else { return [notes] }
+        let range = NSRange(notes.startIndex..., in: notes)
+        var lines: [String] = []
+        var lastEnd = notes.startIndex
+        regex.enumerateMatches(in: notes, range: range) { match, _, _ in
+            guard let match, let matchRange = Range(match.range, in: notes) else { return }
+            lines.append(String(notes[lastEnd..<matchRange.lowerBound]))
+            lastEnd = matchRange.upperBound
+        }
+        lines.append(String(notes[lastEnd...]))
+        return lines
+            .map { $0.trimmingCharacters(in: .whitespaces) }
+            .filter { !$0.isEmpty }
+            .map { $0.hasSuffix(".") || $0.hasSuffix("!") || $0.hasSuffix("?") ? $0 : $0 + "." }
+    }
+
     var body: some View {
         NavigationStack {
             ScrollView {
@@ -62,11 +82,11 @@ struct CocktailDetailView: View {
                             Spacer(minLength: 8)
                             if cocktail.canFavorite {
                                 Button {
-                                    favoritesStore.toggle(cocktail.name)
+                                    favoritesStore.toggle(cocktail.favoriteKey)
                                 } label: {
-                                    Image(systemName: favoritesStore.isFavorite(cocktail.name) ? "heart.fill" : "heart")
+                                    Image(systemName: favoritesStore.isFavorite(cocktail.favoriteKey) ? "heart.fill" : "heart")
                                         .font(.system(size: 20))
-                                        .foregroundStyle(favoritesStore.isFavorite(cocktail.name) ? Theme.gold : Theme.muted)
+                                        .foregroundStyle(favoritesStore.isFavorite(cocktail.favoriteKey) ? Theme.gold : Theme.muted)
                                 }
                                 .buttonStyle(.plain)
                             }
@@ -145,10 +165,31 @@ struct CocktailDetailView: View {
                                 .font(.system(size: 9))
                                 .tracking(3)
                                 .foregroundStyle(Theme.muted)
-                            Text(notes)
-                                .font(.system(size: 15, design: .serif))
-                                .italic()
-                                .foregroundStyle(Theme.cream.opacity(0.7))
+                            VStack(alignment: .leading, spacing: 8) {
+                                ForEach(splitNotesIntoLines(notes), id: \.self) { line in
+                                    Text(line)
+                                        .font(.system(size: 15, design: .serif))
+                                        .italic()
+                                        .foregroundStyle(Theme.cream.opacity(0.7))
+                                }
+                            }
+                        }
+                    }
+
+                    VStack(alignment: .leading, spacing: 6) {
+                        if let garnish = cocktail.garnish {
+                            (Text("Garnish: ").foregroundColor(Theme.muted)
+                                + Text(garnish).foregroundColor(Theme.goldLight))
+                                .font(.system(size: 9))
+                                .tracking(2)
+                                .textCase(.uppercase)
+                        }
+                        if let glass = cocktail.glass {
+                            (Text("Glass: ").foregroundColor(Theme.muted)
+                                + Text(glass + (cocktail.glassNote.map { " (\($0))" } ?? "")).foregroundColor(Theme.goldLight))
+                                .font(.system(size: 9))
+                                .tracking(2)
+                                .textCase(.uppercase)
                         }
                     }
                 }
