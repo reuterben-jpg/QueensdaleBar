@@ -67,6 +67,9 @@ final class ReorderStore: ObservableObject {
     func effectiveOwnedNames() -> Set<String> {
         var owned = Set(StockCatalog.ingredientIndex().keys).subtracting(missingNames)
         owned.formUnion(ownedExtraNames)
+        for (alias, canonicals) in StockCatalog.ingredientAliases where canonicals.allSatisfy(owned.contains) {
+            owned.insert(alias)
+        }
         return owned
     }
 }

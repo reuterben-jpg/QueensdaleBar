@@ -14,6 +14,7 @@ final class BrandStore: ObservableObject {
         ownedBrandKeys = Set(UserDefaults.standard.stringArray(forKey: ownedKey) ?? [])
         seedDefaultsOnce()
         migrateKahluaToBrand()
+        migrateEightLandsToBrand()
     }
 
     // The seed-once flag above has already fired for existing installs, so a
@@ -31,6 +32,29 @@ final class BrandStore: ObservableObject {
         let k = key("Coffee Liqueur", "Kahlúa")
         if !ownedBrandKeys.contains(k) {
             ownedBrandKeys.insert(k)
+            UserDefaults.standard.set(Array(ownedBrandKeys), forKey: ownedKey)
+        }
+    }
+
+    // Same idempotent-every-launch pattern as migrateKahluaToBrand above, for a
+    // default brand added after the general seed-once flag had already fired.
+    private func migrateEightLandsToBrand() {
+        var changed = false
+        for ingredient in ["Gin", "Vodka"] {
+            var list = brandsByIngredient[ingredient] ?? []
+            if !list.contains("Eight Lands") {
+                list.append("Eight Lands")
+                brandsByIngredient[ingredient] = list
+                changed = true
+            }
+            let k = key(ingredient, "Eight Lands")
+            if !ownedBrandKeys.contains(k) {
+                ownedBrandKeys.insert(k)
+                changed = true
+            }
+        }
+        if changed {
+            UserDefaults.standard.set(brandsByIngredient, forKey: brandsKey)
             UserDefaults.standard.set(Array(ownedBrandKeys), forKey: ownedKey)
         }
     }

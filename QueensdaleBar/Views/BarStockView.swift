@@ -33,10 +33,10 @@ struct BarStockView: View {
     @State private var searchQuery = ""
 
     private func items(for category: StockCategoryData) -> [String] {
-        let ownedExtras = SuggestionData.all
-            .filter { $0.category == category.label && reorderStore.isOwnedExtra($0.name) && index[$0.name] == nil }
+        let suggestionItems = SuggestionData.all
+            .filter { $0.category == category.label && index[$0.name] == nil }
             .map(\.name)
-        return (category.items + ownedExtras).sorted()
+        return Array(Set(category.items + suggestionItems)).sorted()
     }
 
     private func filteredItems(for category: StockCategoryData) -> [String] {
@@ -58,7 +58,7 @@ struct BarStockView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 36) {
+                VStack(alignment: .leading, spacing: 10) {
                     VStack(spacing: 10) {
                         Text("DISCOVER MORE")
                             .font(.system(size: 10))
@@ -157,7 +157,12 @@ struct BarStockView: View {
 
 let noBrandStockCategories: Set<String> = ["Bitters, Sauces & Seasoning", "Juices & Fresh Produce", "Other"]
 let islandGirlVariants = ["Original", "Slight"]
-let islandGirlReorderURL = URL(string: "https://www.islandgirl.kitchen/products/island-girl-hot-sauce-original")!
+// TODO: "Slight" currently points at the same product page as "Original" —
+// swap in its real URL once we have it.
+let islandGirlURLs: [String: URL] = [
+    "Original": URL(string: "https://www.islandgirl.kitchen/products/island-girl-hot-sauce-original")!,
+    "Slight": URL(string: "https://www.islandgirl.kitchen/products/island-girl-hot-sauce-original")!,
+]
 
 private struct StockRow: View {
     let name: String
@@ -222,6 +227,9 @@ private struct StockRow: View {
         if !isManual {
             return "\(count) recipe\(count > 1 ? "s" : "")"
         }
+        if let suggestion = SuggestionData.all.first(where: { $0.name == name }) {
+            return "Unlocks " + suggestion.unlocks.joined(separator: ", ")
+        }
         return isCatalogItem ? "Not used by any recipe yet" : "Newly added"
     }
 
@@ -247,7 +255,7 @@ private struct StockRow: View {
                 }
                 Spacer(minLength: 12)
 
-                if !isCatalogItem {
+                if !isCatalogItem && isOwned {
                     Button {
                         reorderStore.unmarkInBar(name)
                     } label: {
@@ -288,7 +296,14 @@ private struct StockRow: View {
 
                             Spacer(minLength: 8)
 
-                            if !isIslandGirl {
+                            if isIslandGirl {
+                                Link(destination: islandGirlURLs[brand] ?? islandGirlURLs["Original"]!) {
+                                    Text("Reorder ↗")
+                                        .font(.system(size: 9))
+                                        .tracking(1)
+                                        .foregroundStyle(Theme.goldLight)
+                                }
+                            } else {
                                 Button {
                                     reorderStore.toggle(brand)
                                 } label: {
@@ -313,16 +328,7 @@ private struct StockRow: View {
                         .padding(.vertical, 6)
                     }
 
-                    if isIslandGirl {
-                        Link(destination: islandGirlReorderURL) {
-                            Text("Reorder ↗")
-                                .font(.system(size: 9))
-                                .tracking(1)
-                                .foregroundStyle(Theme.goldLight)
-                        }
-                        .padding(.leading, 12)
-                        .padding(.top, 6)
-                    } else {
+                    if !isIslandGirl {
                         HStack(spacing: 8) {
                             TextField("Brand name…", text: $newBrandName)
                                 .font(.system(size: 12))

@@ -1,9 +1,9 @@
 import SwiftUI
 
 private enum IdeasMode: String, CaseIterable {
+    case roulette = "Ben's Choice"
     case cocktails = "Cocktails"
     case barStock = "Bar Stock"
-    case roulette = "Ben's Choice"
 }
 
 private struct RouletteOption: Identifiable {
@@ -13,7 +13,7 @@ private struct RouletteOption: Identifiable {
 }
 
 struct RecommendationsView: View {
-    @State private var mode: IdeasMode = .cocktails
+    @State private var mode: IdeasMode = .roulette
     @State private var rouletteStyle = "all"
     @State private var rouletteSpirit = "all"
     @State private var rouletteFavoritesOnly = false
@@ -153,7 +153,7 @@ struct RecommendationsView: View {
             }
 
             Button(action: spinRoulette) {
-                Text("🎲 Ask Ben")
+                Text("🍸 Shake Me Up, Ben")
                     .font(.system(size: 11))
                     .tracking(2)
                     .foregroundStyle(Theme.goldLight)

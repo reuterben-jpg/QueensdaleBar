@@ -128,12 +128,11 @@ struct MenuView: View {
 
                 if mode == .menu {
                     searchBar(text: $searchQuery, placeholder: "Search cocktails or ingredients…")
-                    filtersToggleRow
+                    sortAndFiltersRow
                     if filtersVisible {
                         filterChips(styleOptions, selection: $styleFilter)
                         filterChips(spiritOptions, selection: $spiritFilter)
                     }
-                    sortMenu
                 } else if mode == .favorites {
                     Text("Cocktails you've hearted — tap the heart on any recipe to add or remove it here.")
                         .font(.system(size: 13, design: .serif))
@@ -212,27 +211,7 @@ struct MenuView: View {
         .padding(.top, 6)
     }
 
-    private var filtersToggleRow: some View {
-        HStack {
-            Spacer()
-            Button {
-                filtersVisible.toggle()
-            } label: {
-                HStack(spacing: 4) {
-                    Text(filtersVisible ? "HIDE FILTERS" : "SHOW FILTERS")
-                    Image(systemName: filtersVisible ? "chevron.up" : "chevron.down")
-                        .font(.system(size: 8, weight: .semibold))
-                }
-                .font(.system(size: 10))
-                .tracking(1.5)
-                .foregroundStyle(Theme.muted)
-            }
-        }
-        .padding(.horizontal)
-        .padding(.top, 6)
-    }
-
-    private var sortMenu: some View {
+    private var sortAndFiltersRow: some View {
         HStack(spacing: 6) {
             Text("SORT")
                 .font(.system(size: 10))
@@ -256,9 +235,28 @@ struct MenuView: View {
                 .tracking(1.5)
                 .foregroundStyle(Theme.gold)
             }
+
             Spacer()
+
+            Button {
+                filtersVisible.toggle()
+            } label: {
+                HStack(spacing: 4) {
+                    Text(filtersVisible ? "HIDE FILTERS" : "SHOW FILTERS")
+                    Image(systemName: filtersVisible ? "chevron.up" : "chevron.down")
+                        .font(.system(size: 8, weight: .semibold))
+                }
+                .font(.system(size: 9))
+                .tracking(1.5)
+                .foregroundStyle(Theme.goldLight)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 7)
+                .overlay(RoundedRectangle(cornerRadius: 2).stroke(Theme.border))
+            }
+            .buttonStyle(.plain)
         }
         .padding(.horizontal)
+        .padding(.top, 6)
         .padding(.bottom, 8)
     }
 

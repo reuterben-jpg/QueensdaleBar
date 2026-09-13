@@ -21,7 +21,7 @@ enum PrepContent {
         ]),
         PrepSection(title: "Techniques", items: [
             PrepItem(name: "Dry Shake", note: "Shake all ingredients without ice first to emulsify egg white, then add ice and shake again to chill."),
-            PrepItem(name: "Fine / Double Strain", note: "Pour through a Hawthorne strainer and a fine mesh strainer together to catch ice shards and pulp for a silky pour."),
+            PrepItem(name: "Double Strain", note: "Pour through a Hawthorne strainer and a fine mesh strainer together to catch ice shards and pulp for a silky pour."),
             PrepItem(name: "Express a Twist", note: "Pinch a citrus peel skin-side down over the drink to spray its oils across the surface, then rub the rim and drop it in."),
             PrepItem(name: "Rim a Glass", note: "Run a citrus wedge around the rim, then dip in salt, sugar, or a spice mix like the Margarita Salt Mix below."),
         ]),
