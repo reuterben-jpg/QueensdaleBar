@@ -14,10 +14,10 @@ extension Color {
 }
 
 enum Theme {
-    static let bg = Color(hex: "0d0b09")
-    static let surface = Color(hex: "151210")
-    static let card = Color(hex: "1c1815")
-    static let border = Color(hex: "2e2820")
+    static let bg = Color(hex: "1c1a17")
+    static let surface = Color(hex: "242220")
+    static let card = Color(hex: "2c2924")
+    static let border = Color(hex: "423c31")
     static let gold = Color(hex: "c9a84c")
     static let goldLight = Color(hex: "e8c97a")
     static let cream = Color(hex: "f5f0e8")
